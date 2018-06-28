@@ -9,7 +9,7 @@
 
 Name:		%{?scl_prefix}nodejs-es6-iterator
 Version:	2.0.0
-Release:	4%{?dist}
+Release:	5%{?dist}
 Summary:	Iterator abstraction based on ES6 specification
 
 License:	MIT
@@ -20,7 +20,7 @@ BuildArch:	noarch
 %if 0%{?fedora} >= 19
 ExclusiveArch: %{nodejs_arches} noarch
 %else
-ExclusiveArch: %{ix86} x86_64 %{arm} noarch
+ExclusiveArch: %{nodejs_arches} noarch
 %endif
 
 BuildRequires:	%{?scl_prefix}nodejs-devel
@@ -65,6 +65,9 @@ echo "Tests are disabled..."
 %{nodejs_sitelib}/%{packagename}
 
 %changelog
+* Mon May 28 2018 Zuzana Svetlikova <zsvetlik@redhat.com> - 2.0.0-5
+- Resolves: RHBZ#1543198, rebuild for multiarch
+
 * Mon Jan 16 2017 Zuzana Svetlikova <zsvetlik@redhat.com> - 2.0.0-4
 - Rebuild for rhscl
 
